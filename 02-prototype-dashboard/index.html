@@ -138,6 +138,34 @@ pre{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:14px
 @media(max-width:900px){.ovtop{grid-template-columns:minmax(0,1fr)}.ovn{grid-template-columns:minmax(0,1fr)}.ovn>li:nth-child(2){border-top:1px solid var(--line)}}
 @media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe>div:nth-child(3){border-left:0}.pipe>div:nth-child(n+3){border-top:1px solid var(--line)}.pipe>div::after{display:none}.seg{margin-left:0}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut);font-size:12px}.mx{grid-template-rows:repeat(5,minmax(52px,1fr)) 24px;min-height:300px}}
+.tw{border:1px solid var(--line);border-radius:12px}
+.itable{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.itable th{white-space:normal;line-height:1.3;vertical-align:bottom;background:var(--panel);font-size:13px;color:var(--ink);padding:10px;border-bottom:1px solid var(--line)}
+.itable td{white-space:nowrap;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);position:relative}
+.itable tbody tr:last-child td{border-bottom:0}
+.itable tr>td:first-child{box-shadow:inset 5px 0 0 var(--sevc);padding-left:16px}
+.itable tbody tr:hover>td{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.itable summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:28px;border-radius:6px}
+.itable summary::-webkit-details-marker{display:none}
+.itable summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translate(-2px,-2px);margin-left:2px}
+.itable details[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.itable summary:hover .one{text-decoration:underline;text-underline-offset:3px}
+.one{display:inline-block;max-width:52ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.one.b{font-weight:700}
+.one.sv{font-weight:800}
+.one.Critical{color:var(--crit)}.one.High{color:var(--high)}.one.Medium{color:var(--med)}.one.Low,.one.Unscored,.one.Opportunity{color:var(--mut)}
+.one.esc{color:var(--crit);font-weight:600}
+.cbody{white-space:normal;width:min(380px,78vw);margin-top:8px;font-size:13.5px;line-height:1.5}
+.cbody .specbox{margin-top:0;width:min(520px,78vw)}
+.cbody .specbox .grid{grid-template-columns:minmax(0,1fr)}
+.cnt{flex:none;font-size:11px;font-weight:800;background:var(--crit);color:#fff;border-radius:10px;padding:0 6px;line-height:18px}
+.tbar{border:0!important}
+.tw{width:calc(100vw - 52px);margin-left:calc((100% - (100vw - 52px))/2);max-width:1880px}
+.itable td:first-child,.itable th:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+.itable th:first-child{background:var(--panel)}
+.itable td:first-child{border-right:1px solid var(--line)}
+.tw.more::after{content:"Scroll for more columns →";position:sticky;left:100%;display:block;width:max-content;font-size:12px;color:var(--mut);padding:4px 10px}
+@media(max-width:760px){.tw{border:0}.itable thead{display:none}.itable,.itable tbody{display:block}.itable tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:6px 12px;box-shadow:inset 5px 0 0 var(--sevc)}.itable td{display:block;border:0;padding:6px 0 6px 6px;white-space:normal;box-shadow:none!important}.itable td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:2px}.one{max-width:100%}.tw{width:auto;margin-left:0}.itable td:first-child{position:static;border-right:0;background:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -210,7 +238,7 @@ const PERM_NAMES={'spec.generate':'Generate spec drafts','spec.edit':'Edit spec 
 const KEY='juno-dashboard-v1';
 const fresh=()=>({persona:'pm',specs:[],decisions:[SEED_DEC],routed:{},extra:[],outbox:[],briefings:[],audit:[],incoming:0,policy:{ccStart:17,ccEnd:3,onCall:'Sam Patel',rules:{critical:'page-oncall',high:'oncall-digest',normal:'morning-briefing'}},wl:{triage:3,insight:20,spec:90,risk:25,route:5,briefing:45,decision:20,review:25},n:{spec:0,dec:1,aud:0,cmt:0}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
-const UI={sevFilter:'All',nightOnly:false,specOpen:new Set(),srcOpen:false,srcFilter:'all',srcExp:new Set(),hl:null,editing:null,auditFilter:'all',srcTab:'slack',srcQ:'',ask:null,resetArm:false,decFrom:null};
+const UI={sevFilter:'All',nightOnly:false,specOpen:new Set(),openCells:new Set(),srcOpen:false,srcFilter:'all',srcExp:new Set(),hl:null,editing:null,auditFilter:'all',srcTab:'slack',srcQ:'',ask:null,resetArm:false,decFrom:null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const me=()=>PERSONAS[S.persona];
 const can=p=>PERMS[me().role].includes(p);
@@ -405,18 +433,39 @@ function qHtml(q){const m=q.text.match(/^(NEEDS CLARIFICATION|HUMAN REVIEW REQUI
   return `<li class="sm"><span class="flag ${t==='HUMAN REVIEW REQUIRED'?'b':t==='INSUFFICIENT EVIDENCE'?'n':''}">${esc(t||q.label)}</span> ${esc(body)} ${q.sources.length?cites(q.sources):''}</li>`}
 function specHtml(s){const L2=[['Problem statement','problem'],['Product objective','objective'],['Proposed requirements','requirements'],['User story','story'],['Testable acceptance criteria','ac'],['Measurable success metrics','metrics'],['Dependencies','deps'],['Open questions','questions']];
   return `<div class="specbox"><div class="grid g2">${L2.map(([l,k])=>`<div><div class="lbl">${l}</div>${Array.isArray(s[k])?`<ul class="b sm">${s[k].map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="mut">None</li>'}</ul>`:`<p class="sm">${esc(s[k])}</p>`}</div>`).join('')}</div><div class="sm"><span class="lbl">Traceability:</span> ${cites(s.sources)} → ${esc(s.insightId)} → ${esc(s.id)}</div></div>`}
-function issueHtml(x,n){
-  const {i,r,qs,night,spec}=x,sev=issueSev(x),open=UI.specOpen.has(i.id);
-  return `<article class="issue" id="iss-${esc(i.theme.id)}" data-sev="${sev}" style="--sevc:${SEVCOL[sev]}">
-  <div class="row sp"><div class="row"><span class="rank">${n}</span>${r?(r.sev?`<span class="tag ${r.sev}">${r.sev} · ${r.score}/25</span>`:'<span class="flag n">INSUFFICIENT EVIDENCE · unscored</span>'):'<span class="flag n">Opportunity · no risk scored</span>'}${r&&r.urgent?'<span class="flag">Urgent</span>':''}${night.length?`<span class="flag b">${night.length} overnight</span>`:''}</div>${confTag(i.conf)}</div>
-  <h2 style="margin:8px 0 2px">${esc(i.title)}</h2><div class="sm mut">${esc(i.theme.cat)} · proposed owner ${esc(i.theme.owner)}</div><div style="margin-top:4px">${flags(i)}</div>
-  <div class="ibody"><div>
-    <div class="lbl">Synthesized insight</div><ul class="clean">${i.findings.map(f=>`<li class="sm">${labelTag(f.label)} ${esc(f.text)} ${cites(f.sources)}</li>`).join('')}<li class="sm">${labelTag(i.impact.label)} <b>Impact:</b> ${esc(i.impact.text)} ${i.impact.sources.length?cites(i.impact.sources):''}</li></ul>
-    ${r&&r.sev?`<div class="lbl" style="margin-top:10px">Recommended next step</div><p class="sm">${labelTag('Recommendation')} ${esc(r.owner)}: ${esc(r.mit[0])} Timeframe: set by PM. ${cites(r.sources.slice(0,1))}</p>`:''}
-    <div class="lbl" style="margin-top:10px">Open questions and escalations</div>${qs.length?`<ul class="clean oq">${qs.map(qHtml).join('')}</ul>`:'<p class="sm mut">None for this issue.</p>'}
-  </div><div class="night"><div class="lbl">Notes · overnight, routed automatically</div>${night.length?`<ul class="clean">${night.map(e=>`<li id="ev-${esc(e.id)}"><div class="row sp"><span><span class="time">${day(e.ts)} ${hm(e.ts)}</span> <span class="tag ${e.sev}">${e.sev}</span></span><b class="sm">${ACT[e.action]}</b></div><div class="sm">${esc(trunc(e.text,140))} ${cite(e.id)}</div><div class="sm mut">To ${esc(e.to.join(', '))}.</div>${e.inject?'<span class="flag b">INSTRUCTION QUARANTINED</span>':''}${respHtml(e)}</li>`).join('')}</ul>`:`<p class="sm mut" style="margin:6px 0 0">No activity in the ${S.policy.ccStart}:00–0${S.policy.ccEnd}:00 ET on-call window.</p>`}</div></div>
-  <div class="ifoot">${spec?`<span class="row"><span class="flag ${spec.status==='approved'?'g':''}">${esc(spec.id)} · ${spec.status==='approved'?'Approved':'DRAFT — PENDING PM APPROVAL'}</span><span class="sm mut">v${spec.version}</span></span><button class="btn s" data-act="specView" data-id="${i.id}" aria-expanded="${open}">${open?'Hide draft':'View draft'}</button>`:`<span class="sm mut">Optional: turn this issue into a spec draft for PM review.</span>${can('spec.generate')?`<button class="btn" data-act="gen" data-id="${i.id}">Draft specification</button>`:lockMsg('spec.generate')}`}</div>
-  ${spec&&open?specHtml(spec):''}</article>`;
+/* ---------- Issues table: one line per cell, dropdown for detail ---------- */
+const COLS=['Issue','Insights','Notes','Priority Risk','Recommended Next Steps','Open Questions and Escalations','Draft Specification'];
+const MAXC=50;
+function cell(key,summary,body,cls='',extra=''){
+  if(!body)return `<span class="one${cls?' '+cls:''}">${esc(trunc(summary,MAXC))}</span>${extra}`;
+  return `<details data-cell="${esc(key)}"${UI.openCells.has(key)?' open':''}><summary><span class="one${cls?' '+cls:''}">${esc(trunc(summary,MAXC))}</span>${extra}</summary><div class="cbody">${body}</div></details>`;
+}
+function rowHtml(x,n){
+  const {i,r,qs,night,spec}=x,sev=issueSev(x),k=i.theme.id;
+  const keys=(i.ts.length?i.ts.map(t=>t.key):i.sources.slice(0,2));
+  const firstF=i.findings[0];
+  const insSum=keys.join(', ');
+  const insBody=`<ul class="clean">${i.findings.map(f=>`<li>${labelTag(f.label)} ${esc(f.text)} ${cites(f.sources)}</li>`).join('')}<li>${labelTag(i.impact.label)} <b>Impact:</b> ${esc(i.impact.text)} ${i.impact.sources.length?cites(i.impact.sources):''}</li></ul><div class="sm mut">Confidence: ${esc(i.why)}.</div>${flags(i)?'<div style="margin-top:6px">'+flags(i)+'</div>':''}`;
+  const awaiting=night.filter(e=>!e.restricted&&!e.response).length;
+  const nightSum=night.length?night.map(e=>e.id).join(', '):'No overnight activity';
+  const nightBody=night.length?`<ul class="clean">${night.map(e=>`<li id="ev-${esc(e.id)}"><div class="row sp"><span><span class="time">${day(e.ts)} ${hm(e.ts)}</span> <span class="tag ${e.sev}">${e.sev}</span></span><b>${ACT[e.action]}</b></div><div>${esc(e.text)} ${cite(e.id)}</div><div class="mut">To ${esc(e.to.join(', '))}. ${esc(e.why)}</div>${e.inject?'<span class="flag b">INSTRUCTION QUARANTINED</span>':''}${respHtml(e)}</li>`).join('')}</ul>`:'';
+  const riskSum=r?(r.sev?r.sev+' · '+r.score+'/25':'Needs evidence'):'Opportunity';
+  const riskBody=r?`<div class="row">${sevTag(r.sev)}${r.urgent?'<span class="flag">Urgent</span>':''}<span class="mut">${esc(r.cat)}</span></div><div class="lbl" style="margin-top:8px">How it was scored</div><ul class="b">${r.factors.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="lbl">Mitigation <span class="flag">Recommendation</span></div><ul class="b">${r.mit.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><div>${cites(r.sources)}</div>`:'<p>Opportunity, not a risk. No severity scored (MN13).</p>';
+  const step=r?{who:r.owner,what:r.mit[0],src:r.sources.slice(0,1)}:{who:i.theme.owner,what:'Validate demand and evidence before committing scope.',src:i.sources.slice(0,1)};
+  const stepSum=step.who.replace(/\s*\(.*\)$/,'');
+  const stepBody=`<p>${labelTag('Recommendation')} <b>${esc(step.who)}</b>: ${esc(step.what)} Timeframe: set by PM. ${cites(step.src)}</p>${r&&r.mit[1]?`<p class="mut">Also: ${esc(r.mit[1])}</p>`:''}`;
+  const qFirst=qs[0],qm=qFirst&&qFirst.text.match(/Escalate (?:immediately )?to ([^.]+)\./),qBody0=qFirst?qFirst.text.replace(/^(NEEDS CLARIFICATION|HUMAN REVIEW REQUIRED|INSUFFICIENT EVIDENCE): /,''):'';
+  const qTag=qFirst&&qFirst.text.match(/^(NEEDS CLARIFICATION|HUMAN REVIEW REQUIRED|INSUFFICIENT EVIDENCE)/),qSum=qs.length?(qm?'Escalate to '+qm[1]:qTag?qTag[1].charAt(0)+qTag[1].slice(1).toLowerCase():qBody0):'None';void qBody0;
+  const qBody=qs.length?`<ul class="clean oq">${qs.map(qHtml).join('')}</ul>`:'';
+  const specCell=spec?cell(k+':spec',spec.id+' · '+(spec.status==='approved'?'Approved':'Draft, pending PM approval'),specHtml(spec)):(can('spec.generate')?`<button class="btn sm" data-act="gen" data-id="${i.id}" aria-label="Draft specification for ${esc(i.title)}">Draft</button>`:'<span class="lock">PM only</span>');
+  return `<tr id="iss-${esc(k)}" data-sev="${sev}" style="--sevc:${SEVCOL[sev]}">
+  <td>${cell(k+':issue',n+'. '+i.title,`<div class="row">${confTag(i.conf)}<span class="mut">${esc(i.theme.cat)}</span></div><p style="margin-top:6px">Proposed owner: <b>${esc(i.theme.owner)}</b></p><p class="mut">${i.sources.length} supporting sources. Priority factors: ${esc(i.factors.join(', '))}.</p>`,'b')}</td>
+  <td>${cell(k+':ins',insSum,insBody)}</td>
+  <td>${cell(k+':notes',nightSum+(awaiting&&can('notify.respond')?' · '+awaiting+' to answer':''),nightBody,'',night.length?`<span class="cnt" title="${night.length} overnight event${night.length>1?'s':''}">${night.length}</span>`:'')}</td>
+  <td>${cell(k+':risk',riskSum,riskBody,'sv '+sev)}</td>
+  <td>${cell(k+':step',stepSum,stepBody)}</td>
+  <td>${cell(k+':oq',qSum+(qs.length>1?' (+'+(qs.length-1)+')':''),qBody,qs.some(q=>q.text.startsWith('HUMAN'))?'esc':'')}</td>
+  <td>${specCell}</td></tr>`;
 }
 function vOverview(){
   const {list,other}=issues(),w=workload(),crit=list.filter(x=>issueSev(x)==='Critical').length,esc_=list.reduce((a,x)=>a+x.qs.length,0)+other.length;
@@ -425,7 +474,7 @@ function vOverview(){
   const cats=['All','Critical','High','Medium','Low','Unscored','Opportunity'].map(c=>[c,c==='All'?list.length:list.filter(x=>issueSev(x)===c).length]).filter(([c,n])=>c==='All'||n);
   const f=UI.sevFilter,shown=list.map((x,n)=>[x,n+1]).filter(([x])=>(f==='All'||issueSev(x)===f)&&(!UI.nightOnly||x.night.length));
   return `<h1>${list.length} issues ranked by risk: ${crit} critical, ${pages} overnight page${pages===1?'':'s'}, ${esc_} open question${esc_===1?'':'s'} and escalation${esc_===1?'':'s'}</h1>
-  <p class="lede">Good morning, ${esc(me().name.split(' ')[0])}. Juno read ${nSig} simulated Slack messages and Jira tickets and combined the insights, open questions, escalations and overnight routing into one list, ordered by risk. Every finding links to its source. Nothing is published, sent or changed without a person approving it.${hidden?' Restricted channels are hidden for your role (M17).':''}</p>
+  <p class="lede">Good morning, ${esc(me().name.split(' ')[0])}. One row per issue, worst risk first. Each cell shows one line; open its dropdown for the detail and source citations. Nothing is published, sent or changed without a person approving it.${hidden?' Restricted channels are hidden for your role (M17).':''}</p>
   <div class="ovtop">
     <div class="pipe">
       <div><div class="num">${nSig}</div><div class="k">Signals</div><div class="d">${visSlack().length} Slack · ${visJira().length} Jira</div></div>
@@ -435,10 +484,10 @@ function vOverview(){
     </div>
     <div class="slab"><div class="sm" style="font-weight:700">Estimated PM time saved</div><div class="big">${(w.saved/60).toFixed(1)} h</div><div class="sm">${w.pct}% of ${(w.manual/60).toFixed(1)} h of manual work this week, after ${S.wl.review}% human review. An estimate built on stated assumptions.</div></div>
   </div>
-  <section class="sec" id="issues"><div class="row sp" style="margin-bottom:12px"><div class="seg" style="margin:0;flex-wrap:wrap" role="group" aria-label="Filter issues by risk">${cats.map(([c,n])=>`<button data-act="sevFilter" data-id="${c}" aria-pressed="${f===c}">${c==='Unscored'?'Needs evidence':c} <span class="mut">${n}</span></button>`).join('')}</div>
-    <label class="sm row" style="gap:6px"><input type="checkbox" id="nightOnly" ${UI.nightOnly?'checked':''}> Overnight activity only</label></div>
-    ${shown.length?shown.map(([x,n])=>issueHtml(x,n)).join(''):'<div class="panel sm">No issues match this filter.</div>'}
-    ${other.length?`<div class="card"><h2>Other open questions</h2><ul class="clean">${other.map(qHtml).join('')}</ul></div>`:''}
+  <section class="sec" id="issues"><div class="row sp tw tbar" style="margin-bottom:12px"><div class="seg" style="margin:0;flex-wrap:wrap" role="group" aria-label="Filter issues by risk">${cats.map(([c,n])=>`<button data-act="sevFilter" data-id="${c}" aria-pressed="${f===c}">${c==='Unscored'?'Needs evidence':c} <span class="mut">${n}</span></button>`).join('')}</div>
+    <div class="row"><label class="sm row" style="gap:6px"><input type="checkbox" id="nightOnly" ${UI.nightOnly?'checked':''}> Overnight activity only</label><button class="btn s sm" data-act="expandAll">Expand all</button><button class="btn s sm" data-act="collapseAll">Collapse all</button></div></div>
+    ${shown.length?`<div class="scroll tw"><table class="itable stack"><thead><tr>${COLS.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${shown.map(([x,n])=>rowHtml(x,n)).join('')}</tbody></table></div>`:'<div class="panel sm">No issues match this filter.</div>'}
+    ${other.length?`<div class="card sec"><h2>Other open questions</h2><ul class="clean">${other.map(qHtml).join('')}</ul></div>`:''}
   </section>
   <div class="sec card"><h2>Ask Juno</h2><p class="sm mut">Answers come only from authorised sources. Requests that cross a guardrail are refused and escalated.</p>
     <form id="askF" class="row"><input type="text" id="askQ" placeholder="e.g. what do we know about android logouts?" style="flex:1 1 220px" aria-label="Question for Juno"><button class="btn">Ask</button></form>
@@ -482,6 +531,7 @@ function openDecision(d){document.getElementById('drawerBody').innerHTML=`<div c
 function render(){
   document.getElementById('p-pm').setAttribute('aria-pressed',S.persona==='pm');document.getElementById('p-eng').setAttribute('aria-pressed',S.persona==='eng');
   document.getElementById('main').innerHTML=vOverview();
+  const tw=document.querySelector('.scroll.tw');if(tw)tw.classList.toggle('more',tw.scrollWidth-tw.clientWidth>4&&innerWidth>760);
 }
 const commit=()=>{save();render()};
 
@@ -489,7 +539,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   if(a==='persona'){if(S.persona!==id){S.persona=id;audit('Switched persona','Now acting as '+me().name+' ('+me().role+')');ensureBriefing();commit()}}
   else if(a==='src')showSource(id);
   else if(a==='close')document.getElementById('drawer').classList.remove('on');
-  else if(a==='gen'){if(!can('spec.generate'))return deny('spec.generate',id);const i=insights().find(x=>x.id===id);if(!i||S.specs.some(s=>s.insightId===id))return;const s=draftSpec(i);S.specs.push(s);audit('Generated spec draft',s.id+' from '+i.id+' (DRAFT — PENDING PM APPROVAL)',{juno:true,target:s.id,sources:s.sources});UI.specOpen.add(id);commit();document.querySelector('[data-act=specView][data-id="'+id+'"]')?.focus();toast(s.id+' drafted. It stays a draft until the PM approves it.')}
+  else if(a==='gen'){if(!can('spec.generate'))return deny('spec.generate',id);const i=insights().find(x=>x.id===id);if(!i||S.specs.some(s=>s.insightId===id))return;const s=draftSpec(i);S.specs.push(s);audit('Generated spec draft',s.id+' from '+i.id+' (DRAFT — PENDING PM APPROVAL)',{juno:true,target:s.id,sources:s.sources});UI.openCells.add(i.theme.id+':spec');commit();document.querySelector('[data-cell="'+i.theme.id+':spec"] summary')?.focus();toast(s.id+' drafted. It stays a draft until the PM approves it.')}
   else if(a==='respond'){if(!can('notify.respond'))return deny('notify.respond',id);const r=S.routed[id];if(!r||r.response)return;const rat=(document.getElementById('rat-'+id)?.value||'').trim();if(!rat)return toast('Add a rationale first. Every engineering decision needs one.');
     const choice=el.dataset.v==='action'?'Take action':'No action',now=new Date().toLocaleString();
     const d={id:'DEC-'+String(++S.n.dec).padStart(3,'0'),title:choice+' on '+id,kind:'engineering',status:'accepted',context:'After-hours notification ('+r.sev+'): '+r.text,decision:choice,rationale:rat,alternatives:choice==='Take action'?'No action':'Take action',sources:[id],author:me().name,createdAt:fmt(SIMNOW),decidedBy:me().name+' (engineer)',decidedAt:now};
@@ -500,11 +550,14 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   else if(a==='srcFilter'){UI.srcFilter=id;render();document.querySelector('[data-act=srcFilter][data-id='+id+']')?.focus()}
   else if(a==='srcRec'){UI.srcExp.has(id)?UI.srcExp.delete(id):UI.srcExp.add(id);UI.hl=null;render();document.querySelector('#rec-'+CSS.escape(id)+' button')?.focus()}
   else if(a==='askp'){UI.ask=ask(el.dataset.q);commit()}
+  else if(a==='expandAll'){document.querySelectorAll('.itable details').forEach(d=>{d.open=true;UI.openCells.add(d.dataset.cell)})}
+  else if(a==='collapseAll'){document.querySelectorAll('.itable details').forEach(d=>d.open=false);UI.openCells.clear()}
   else if(a==='sevFilter'){UI.sevFilter=id;render();document.querySelector('[data-act=sevFilter][data-id='+id+']')?.focus()}
   else if(a==='specView'){UI.specOpen.has(id)?UI.specOpen.delete(id):UI.specOpen.add(id);render();document.querySelector('[data-act=specView][data-id="'+id+'"]')?.focus()}
 });
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='askF'){const q=document.getElementById('askQ').value.trim();if(!q)return;UI.ask=ask(q);commit()}});
 document.addEventListener('change',e=>{if(e.target.id==='nightOnly'){UI.nightOnly=e.target.checked;render();document.getElementById('nightOnly')?.focus()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.cell){d.open?UI.openCells.add(d.dataset.cell):UI.openCells.delete(d.dataset.cell)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('drawer').classList.remove('on')});
 
 

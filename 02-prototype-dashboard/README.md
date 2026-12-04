@@ -1,10 +1,11 @@
 # Juno – Issues Dashboard
 
-A one-page dashboard version of Juno. Every issue is one card, ranked by risk, that combines four things:
-- the synthesized insight;
-- its open questions and escalations;
-- its risk score and recommended next step;
-- notes on anything routed automatically overnight.
+A one-page dashboard version of Juno. Each issue is **one table row**, ranked by priority risk, with seven columns:
+
+| Issue | Insights | Notes | Priority Risk | Recommended Next Steps | Open Questions and Escalations | Draft Specification |
+|---|---|---|---|---|---|---|
+
+Every cell shows **one line of at most 50 characters**. A dropdown in the cell opens the full detail and its source citations. **Expand all** and **Collapse all** open or close every cell at once.
 
 The earlier prototypes in `../02-prototype/` and `../02-prototype-simplified/` are unchanged.
 
@@ -23,13 +24,19 @@ Then open http://localhost:8002/.
 ## What's on the page
 
 1. **Headline and metrics:** signals, issues, open questions, spec drafts, and estimated PM time saved.
-2. **Issues, ranked by risk:** Critical first, then High, Medium, Low, unscored (needs evidence), then opportunities. Within each severity, issues are ordered by risk score. Filter by severity, or tick "Overnight activity only". Each issue card shows:
-   - its severity and score, urgency, confidence and flags;
-   - the synthesized insight, with every claim cited to a Slack ID or Jira key;
-   - the recommended next step and its proposed owner;
-   - the open questions and escalations for that issue;
-   - **Notes · overnight, routed automatically:** events from 17:00 to 03:00 ET that copied the on-call engineer. The engineer records **Take action** or **No action** with a reason. A critical alert with no response stays escalated until it gets one;
-   - an optional **Draft specification** button (PM only). It creates a draft marked pending PM approval, which you can view or hide in place.
+2. **Issues table**, worst risk first: Critical, High, Medium, Low, needs evidence, then opportunities. Filter by severity, or tick "Overnight activity only".
+
+   | Column | One-line view | Dropdown |
+   |---|---|---|
+   | Issue | Rank and title | Confidence, category, proposed owner, priority factors |
+   | Insights | Jira keys (or Slack IDs) | Labelled findings and impact, each cited; confidence reasoning; flags |
+   | Notes | Slack/Jira IDs routed overnight, with a count badge | Each event from 17:00 to 03:00 ET: time, severity, routing and recipients. The on-call engineer answers **Take action** or **No action** with a reason |
+   | Priority Risk | Severity and score | How it was scored, mitigations, sources |
+   | Recommended Next Steps | Owning team | Full recommendation, owner and source |
+   | Open Questions and Escalations | Who to escalate to, plus a count | Every question and escalation for the issue, tagged and cited |
+   | Draft Specification | **Draft** button (PM only) | The spec draft, pending PM approval |
+
+   The table fills the window. On screens narrower than about 1440px, it scrolls sideways with the Issue column pinned. On phones each row becomes a labelled card.
 3. **Ask Juno**, unchanged.
 4. **Supporting sources**, unchanged. Hidden until requested, with All, Slack and Jira filters. Clicking a citation jumps to the matching record.
 
@@ -43,4 +50,4 @@ Serve `02-prototype` on :8000, `02-prototype-simplified` on :8001 and this folde
 node 02-prototype-dashboard/tests/acceptance.cjs
 ```
 
-The script needs Playwright with Chromium. It runs 32 checks: 4 regression checks on the earlier prototypes and 28 on this dashboard.
+The script needs Playwright with Chromium. It runs 36 checks: 4 regression checks on the earlier prototypes and 32 on this dashboard.
