@@ -7,7 +7,7 @@ A one-page dashboard version of Juno. Each issue is **one table row**, ranked by
 
 Every cell shows **one line of at most 50 characters**. A dropdown in the cell opens the full detail and its source citations. **Expand all** and **Collapse all** open or close every cell at once.
 
-The earlier prototypes in `../02-prototype/` and `../02-prototype-simplified/` are unchanged.
+The original prototype in `../02-prototype/` is unchanged.
 
 All data is simulated: fictional Slack messages and Jira tickets at Rockship, week of 30 Nov 2026. No live systems are connected, and nothing is sent.
 
@@ -44,10 +44,10 @@ The audit trail, the role permissions, the daily briefing and the guardrail chec
 
 ## Tests
 
-Serve `02-prototype` on :8000, `02-prototype-simplified` on :8001 and this folder on :8002, then run:
+Serve `02-prototype` on :8000 and this folder on :8002, then run:
 
 ```bash
 node 02-prototype-dashboard/tests/acceptance.cjs
 ```
 
-The script needs Playwright with Chromium. It runs 36 checks: 4 regression checks on the earlier prototypes and 32 on this dashboard.
+The script needs Playwright with Chromium. It runs 34 checks: 2 regression checks on the original prototype and 32 on this dashboard.

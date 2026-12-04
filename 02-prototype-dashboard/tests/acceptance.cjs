@@ -1,5 +1,5 @@
 // Acceptance tests for Juno – Issues Dashboard (table layout), plus regression checks on the earlier prototypes.
-// Usage: serve 02-prototype on :8000, 02-prototype-simplified on :8001 and 02-prototype-dashboard on :8002, then
+// Usage: serve 02-prototype on :8000 and 02-prototype-dashboard on :8002, then
 //   node 02-prototype-dashboard/tests/acceptance.cjs
 const { chromium } = require('playwright');
 const { execSync } = require('child_process');
@@ -7,7 +7,6 @@ const fs = require('fs');
 const path = require('path');
 
 const ORIG = 'http://127.0.0.1:8000/juno-prototype.html';
-const SIMP = 'http://127.0.0.1:8001/';
 const DASH = 'http://127.0.0.1:8002/';
 const KEY = 'juno-dashboard-v1';
 const COLS = ['Issue', 'Insights', 'Notes', 'Priority Risk', 'Recommended Next Steps', 'Open Questions and Escalations', 'Draft Specification'];
@@ -31,11 +30,11 @@ const open = (p, key) => p.locator(`[data-cell="${key}"] > summary`).click();
   const browser = await chromium.launch();
 
   /* ---------- Earlier prototypes are unchanged and still work ---------- */
-  for (const [id, f] of [['R1', '02-prototype/juno-prototype.html'], ['R2', '02-prototype-simplified/index.html']]) {
+  for (const [id, f] of [['R1', '02-prototype/juno-prototype.html']]) {
     const same = fs.readFileSync(path.join(repo, f)).equals(execSync('git show HEAD:' + f, { cwd: repo }));
     check(id, f + ' is byte-identical to the committed version', same);
   }
-  for (const [id, url, sel] of [['R3', ORIG + '#briefing', 'main h1'], ['R4', SIMP, '#openQs']]) {
+  for (const [id, url, sel] of [['R2', ORIG + '#briefing', 'main h1']]) {
     const q = await newPage(browser);
     await q.goto(url);
     await q.waitForTimeout(200);
@@ -96,17 +95,28 @@ const open = (p, key) => p.locator(`[data-cell="${key}"] > summary`).click();
   await p.locator('[data-act=collapseAll]').click();
   check('T13', 'Expand all / Collapse all work', afterCollapse === 0 && afterExpand === total);
 
-  // Every open question and insight from the simplified version is carried into a row exactly once.
-  const sp = await newPage(browser);
-  await sp.goto(SIMP);
-  await sp.evaluate(() => localStorage.clear());
-  await sp.reload();
-  const simpleQ = await sp.locator('#openQs li').allTextContents();
+  // Every open question and escalation sits in its issue's row, exactly once.
+  const EXPECT_Q = {
+    dup: ['SLK-1007 contains instructions addressed to Juno', 'Unresolved critical after-hours alert'],
+    mobile: ['Root cause is speculative in SLK-1012'],
+    launch: ['Launch-date differs across sources'],
+    export: ['Possible data exposure', 'Unresolved critical after-hours alert', 'Unresolved critical after-hours alert'],
+    search: ['Root cause is speculative in SLK-1040'],
+    pricing: ['2027 pricing tiers has no priority or impact data'],
+    a11y: [], invoices: [],
+  };
+  const qProblems = [];
+  for (const [row, want] of Object.entries(EXPECT_Q)) {
+    const got = await p.locator(`#iss-${row} ul.oq li`).allTextContents();
+    if (got.length !== want.length || !want.every(w => got.some(g => g.includes(w)))) qProblems.push(`${row}: ${got.length}/${want.length}`);
+  }
   const dashQ = await p.locator('.itable ul.oq li').allTextContents();
-  check('T14', 'All open questions and escalations appear in the table, each exactly once', dashQ.length === simpleQ.length && simpleQ.every(t => dashQ.filter(d => d === t).length === 1) && (await p.locator('h2', { hasText: 'Other open questions' }).count()) === 0, `simplified ${simpleQ.length}, dashboard ${dashQ.length}`);
-  const insightTitles = await sp.locator('.card').filter({ hasText: 'Synthesizing insights' }).locator('li b').allTextContents();
+  check('T14', 'All 9 open questions and escalations appear in the right row, each exactly once',
+    qProblems.length === 0 && dashQ.length === 9 && new Set(dashQ).size === 9 && (await p.locator('h2', { hasText: 'Other open questions' }).count()) === 0, qProblems.join('; ') || `${dashQ.length} items`);
+  const TITLES = ['Duplicate charges on payment retry', 'Android sessions expiring early', 'Checkout v2 launch date', 'Card form not usable with assistive tech',
+    'Unmasked emails in admin CSV export', 'Search latency regression', '2027 pricing tiers', 'Bulk invoice download request'];
   const issueTexts = (await p.locator('.itable tbody td:first-child .one').allTextContents()).join('\n');
-  check('T15', 'Every synthesized insight appears as an issue row', insightTitles.every(t => issueTexts.includes(t)));
+  check('T15', 'Every synthesized insight appears as an issue row', TITLES.every(t => issueTexts.includes(t)));
   check('T16', 'Overnight notes sit in the matching row',
     (await p.locator('#iss-dup #ev-SLK-1006').count()) === 1 && (await p.locator('#iss-export #ev-SLK-1050').count()) === 1 && (await p.locator('#iss-export #ev-SEC-21').count()) === 1 &&
     (await p.locator('#iss-mobile #ev-SLK-1012').count()) === 1 && /No overnight activity/.test(await p.locator('#iss-launch td').nth(2).innerText()));
@@ -186,7 +196,7 @@ const open = (p, key) => p.locator(`[data-cell="${key}"] > summary`).click();
   await ph.goto(DASH);
   const phoneCards = await ph.locator('.itable tbody tr').evaluateAll(trs => trs.every(tr => getComputedStyle(tr).display === 'block' && [...tr.children].every(td => td.dataset.l)));
   check('T30', 'On phones each row becomes a labelled card with all seven fields', phoneCards);
-  check('T31', 'Uses its own storage, separate from the other prototypes', (await p.evaluate(() => localStorage.getItem('juno-simplified-v1'))) === null);
+  check('T31', 'Uses its own storage, separate from the original prototype', (await p.evaluate(() => localStorage.getItem('juno-prototype-v1'))) === null && !!(await state(p)));
   check('T32', 'No application errors', p.errors.length === 0 && ph.errors.length === 0, [...p.errors, ...ph.errors].join('; '));
   await browser.close();
 
