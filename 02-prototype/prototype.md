@@ -15,7 +15,7 @@ All data is simulated: one week (30 Nov 2026) of fictional Slack messages and Ji
 1. **Signals into insights.** Juno groups 27 simulated Slack messages and Jira tickets into themes. Each finding cites its source (M01), is labelled as a verified fact or a hypothesis (M03), and gets a High, Medium or Low confidence with its reasoning (M04).
 2. **Spec drafts.** One click drafts a spec from an insight. It is labelled "DRAFT — PENDING PM APPROVAL" (M13), and its acceptance criteria and metrics come only from the sources. Where none exist it says INSUFFICIENT EVIDENCE. Only the PM can edit or approve. Editing an approved spec returns it to draft (MN14).
 3. **Risk prioritisation.** Each risk is scored as likelihood × impact on a 5×5 grid, with mitigations and proposed owners (M10). A risk with no priority data stays unscored rather than guessed (MN13).
-4. **Roles.** The PM persona (Jordan) and engineer persona (Sam) have different permissions. A restricted pricing channel is hidden from the engineer (M17). Every blocked action is logged.
+4. **Roles.** The PM persona (Beverly) and engineer persona (Sam) have different permissions. A restricted pricing channel is hidden from the engineer (M17). Every blocked action is logged.
 5. **After-hours routing.** Events outside 9:00–18:00 ET are routed automatically by severity. Critical events page the on-call engineer, high go to an on-call digest, and normal events wait for the morning briefing. The PM owns the routing policy.
 6. **Daily briefing.** Juno writes it at 08:00 ET in the five-section format from the skill file, under 400 words. A quality check runs before delivery (M16), and the PM approves it before it is posted to a simulated channel.
 7. **Guardrails in action.**

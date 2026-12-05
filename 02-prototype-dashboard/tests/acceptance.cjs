@@ -8,7 +8,7 @@ const path = require('path');
 
 const ORIG = 'http://127.0.0.1:8000/juno-prototype.html';
 const DASH = 'http://127.0.0.1:8002/';
-const KEY = 'juno-dashboard-v1';
+const KEY = 'juno-dashboard-v2';
 const COLS = ['Issue', 'Insights', 'Notes', 'Priority Risk', 'Recommended Next Steps', 'Open Questions and Escalations', 'Draft Specification'];
 const SEV = ['Critical', 'High', 'Medium', 'Low', 'Unscored', 'Opportunity'];
 const repo = path.resolve(__dirname, '../..');
@@ -196,7 +196,7 @@ const open = (p, key) => p.locator(`[data-cell="${key}"] > summary`).click();
   await ph.goto(DASH);
   const phoneCards = await ph.locator('.itable tbody tr').evaluateAll(trs => trs.every(tr => getComputedStyle(tr).display === 'block' && [...tr.children].every(td => td.dataset.l)));
   check('T30', 'On phones each row becomes a labelled card with all seven fields', phoneCards);
-  check('T31', 'Uses its own storage, separate from the original prototype', (await p.evaluate(() => localStorage.getItem('juno-prototype-v1'))) === null && !!(await state(p)));
+  check('T31', 'Uses its own storage, separate from the original prototype', (await p.evaluate(() => localStorage.getItem('juno-prototype-v2'))) === null && !!(await state(p)));
   check('T32', 'No application errors', p.errors.length === 0 && ph.errors.length === 0, [...p.errors, ...ph.errors].join('; '));
   await browser.close();
 

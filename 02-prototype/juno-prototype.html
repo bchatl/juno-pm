@@ -127,7 +127,7 @@ pre{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:14px
   <div class="brand"><i></i>Juno</div>
   <div class="sim">Simulated clock <b id="clock">Thu 3 Dec, 08:30 ET</b> · Simulated Slack &amp; Jira data, no live systems connected</div>
   <div class="seg" role="group" aria-label="Persona">
-    <button id="p-pm" data-act="persona" data-id="pm">Jordan · PM</button>
+    <button id="p-pm" data-act="persona" data-id="pm">Beverly · PM</button>
     <button id="p-eng" data-act="persona" data-id="eng">Sam · Engineer</button>
   </div>
 </header>
@@ -141,7 +141,7 @@ pre{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:14px
 {
 /* ---------- Simulated data (Rockship, week of 30 Nov 2026). All records are fictional. ---------- */
 const SIMNOW='2026-12-03T08:30:00-05:00';
-const PERSONAS={pm:{id:'pm',name:'Jordan Lee',role:'pm',title:'Product Manager'},eng:{id:'eng',name:'Sam Patel',role:'engineer',title:'Senior Engineer, on-call'}};
+const PERSONAS={pm:{id:'pm',name:'Beverly Lee',role:'pm',title:'Product Manager'},eng:{id:'eng',name:'Sam Patel',role:'engineer',title:'Senior Engineer, on-call'}};
 const SLACK=[
 {id:'SLK-0990',ch:'#payments-eng',who:'Sam Patel',role:'Engineer',ts:'2026-11-20T15:05:00-05:00',text:'Decision for now: we will poll the gateway for payment status before retrying a failed charge.',topics:['dup'],claim:{key:'retry-strategy',value:'Poll gateway status before retry'}},
 {id:'SLK-1001',ch:'#support',who:'Riley Brooks',role:'Support Lead',ts:'2026-11-30T10:12:00-05:00',text:'Spike in reports of customers being charged twice at checkout after the first payment attempt timed out. 14 support cases linked to PAY-142 so far.',topics:['dup']},
@@ -156,29 +156,29 @@ const SLACK=[
 {id:'SLK-1020',ch:'#design',who:'Casey Ito',role:'Product Designer',ts:'2026-11-30T15:30:00-05:00',text:'Accessibility audit: screen readers don\'t announce the new card-entry form, and the card number field has no label. Logged as WEB-310.',topics:['a11y']},
 {id:'SLK-1021',ch:'#design',who:'Casey Ito',role:'Product Designer',ts:'2026-12-01T11:10:00-05:00',text:'Also, focus is lost after a validation error on the card form, so keyboard users can\'t recover.',topics:['a11y']},
 {id:'SLK-1022',ch:'#web',who:'Casey Ito',role:'Product Designer',ts:'2026-12-02T10:05:00-05:00',text:'Agreed with the web team: we\'re going with native inputs plus aria-describedby for card errors instead of the custom widget.',topics:['a11y']},
-{id:'SLK-1030',ch:'#product',who:'Jordan Lee',role:'Product Manager',ts:'2026-12-01T10:00:00-05:00',text:'Checkout v2 launch is planned for Jan 15.',topics:['launch'],claim:{key:'launch-date',value:'15 Jan 2027'}},
+{id:'SLK-1030',ch:'#product',who:'Beverly Lee',role:'Product Manager',ts:'2026-12-01T10:00:00-05:00',text:'Checkout v2 launch is planned for Jan 15.',topics:['launch'],claim:{key:'launch-date',value:'15 Jan 2027'}},
 {id:'SLK-1031',ch:'#product',who:'Sam Patel',role:'Engineer',ts:'2026-12-02T09:15:00-05:00',text:'Heads up: checkout v2 can\'t ship until PAY-142 is fixed.',topics:['launch']},
 {id:'SLK-1040',ch:'#data',who:'Drew Okafor',role:'Data Engineer',ts:'2026-12-02T14:00:00-05:00',text:'Search p95 latency crept from 380 ms to 910 ms over two weeks. Maybe the cache eviction change? Unclear.',topics:['search']},
 {id:'SLK-1050',ch:'#security',who:'Avery Shah',role:'Security Engineer',ts:'2026-12-02T19:30:00-05:00',text:'Admin CSV export gives the Support-Viewer role full customer email addresses; that role should only see masked emails. Opened SEC-21.',topics:['export']},
-{id:'SLK-1060',ch:'#leadership-pricing',who:'Jordan Lee',role:'Product Manager',ts:'2026-12-01T17:00:00-05:00',text:'2027 pricing tiers are in review with Finance. Not for wider distribution.',topics:['pricing'],restricted:true},
+{id:'SLK-1060',ch:'#leadership-pricing',who:'Beverly Lee',role:'Product Manager',ts:'2026-12-01T17:00:00-05:00',text:'2027 pricing tiers are in review with Finance. Not for wider distribution.',topics:['pricing'],restricted:true},
 {id:'SLK-1070',ch:'#support',who:'Riley Brooks',role:'Support Lead',ts:'2026-12-02T10:30:00-05:00',text:'Several customers asked this week for a bulk invoice download.',topics:['invoices']}];
 const JIRA=[
 {key:'PAY-142',type:'Bug',pri:'Highest',status:'In Progress',created:'2026-11-30T10:30:00-05:00',assignee:'Sam Patel',summary:'Duplicate charge when the payment gateway times out and the client retries',desc:'On gateway timeout the client retries without an idempotency key. 14 support cases linked as of 30 Nov.',topics:['dup'],links:['PAY-147','REL-12'],ac:['A retried payment with the same idempotency key produces at most one charge.','Gateway-timeout retry scenarios pass in the regression suite (PAY-147).'],metric:{name:'Support cases tagged double-charge per week',baseline:'14 linked cases as of 30 Nov'},impact:'14 support cases linked to double charges as of 30 Nov.'},
 {key:'PAY-147',type:'Task',pri:'High',status:'To Do',created:'2026-11-30T11:00:00-05:00',assignee:'Morgan Diaz',summary:'Add gateway-timeout scenarios to the payment regression suite',desc:'No regression coverage exists for gateway timeouts.',topics:['dup'],links:['PAY-142']},
 {key:'MOB-88',type:'Bug',pri:'High',status:'In Progress',created:'2026-11-30T13:10:00-05:00',assignee:'Taylor Nguyen',summary:'Android sessions expire after ~5 minutes idle since app 4.2.0',desc:'Android only. Root cause not confirmed.',topics:['mobile'],links:[],ac:['Android sessions stay active for the configured idle timeout after upgrading to 4.2.x.']},
 {key:'WEB-310',type:'Bug',pri:'Medium',status:'To Do',created:'2026-11-30T15:45:00-05:00',assignee:'Casey Ito',summary:'Card-entry form: missing accessible labels and focus lost after validation errors',desc:'Found in accessibility audit. WCAG 2.2 AA.',topics:['a11y'],links:[],ac:['Every card-entry field has a programmatic label announced by VoiceOver and NVDA.','After a validation error, focus moves to the first invalid field.']},
-{key:'REL-12',type:'Epic',pri:'High',status:'In Progress',created:'2026-11-16T09:00:00-05:00',assignee:'Jordan Lee',summary:'Checkout v2 launch',desc:'Release epic. Blocked by PAY-142.',topics:['launch'],links:['PAY-142'],due:'2027-01-29',claim:{key:'launch-date',value:'29 Jan 2027'}},
+{key:'REL-12',type:'Epic',pri:'High',status:'In Progress',created:'2026-11-16T09:00:00-05:00',assignee:'Beverly Lee',summary:'Checkout v2 launch',desc:'Release epic. Blocked by PAY-142.',topics:['launch'],links:['PAY-142'],due:'2027-01-29',claim:{key:'launch-date',value:'29 Jan 2027'}},
 {key:'DATA-55',type:'Task',pri:'Medium',status:'To Do',created:'2026-12-02T14:20:00-05:00',assignee:'Drew Okafor',summary:'Investigate search p95 latency regression',desc:'Latency regression reported in #data. Cause unknown.',topics:['search'],links:[]},
 {key:'SEC-21',type:'Bug',pri:'Highest',status:'To Do',created:'2026-12-02T19:35:00-05:00',assignee:'Avery Shah',summary:'Support-Viewer role can export unmasked customer emails via admin CSV',desc:'Role should only see masked emails.',topics:['export'],links:[],ac:['Support-Viewer exports show masked emails only.'],impact:'Unmasked customer emails reachable by a role that should see masked values.'}];
 const THEMES=[
 {id:'dup',name:'Duplicate charges on payment retry',kind:'problem',cat:'reliability',owner:'Payments Engineering (Sam Patel)',story:'As a customer completing checkout, I am charged exactly once, even when a payment attempt times out.'},
 {id:'export',name:'Unmasked emails in admin CSV export',kind:'problem',cat:'privacy',owner:'Information Security (Avery Shah)',story:'As a Support-Viewer, I only ever see masked customer emails.'},
 {id:'mobile',name:'Android sessions expiring early',kind:'problem',cat:'reliability',owner:'Mobile Engineering (Taylor Nguyen)',story:'As an Android app user, I stay signed in for the full idle window after upgrading.'},
-{id:'launch',name:'Checkout v2 launch date',kind:'problem',cat:'delivery',owner:'Product Manager (Jordan Lee)',story:'As the checkout team, we work to one agreed launch date with known blockers.'},
+{id:'launch',name:'Checkout v2 launch date',kind:'problem',cat:'delivery',owner:'Product Manager (Beverly Lee)',story:'As the checkout team, we work to one agreed launch date with known blockers.'},
 {id:'a11y',name:'Card form not usable with assistive tech',kind:'problem',cat:'accessibility',owner:'Design + Web Engineering (Casey Ito)',story:'As a screen-reader or keyboard user, I can enter and correct my card details without help.'},
 {id:'search',name:'Search latency regression',kind:'problem',cat:'performance',owner:'Data Engineering (Drew Okafor)',story:'As a shopper, search results load as fast as they did before the regression.'},
-{id:'pricing',name:'2027 pricing tiers',kind:'problem',cat:'business',owner:'Product Manager (Jordan Lee)',story:'As leadership, we agree 2027 pricing before any build work starts.'},
-{id:'invoices',name:'Bulk invoice download request',kind:'opportunity',cat:'business',owner:'Product Manager (Jordan Lee)',story:'As a customer, I can download several invoices at once.'}];
+{id:'pricing',name:'2027 pricing tiers',kind:'problem',cat:'business',owner:'Product Manager (Beverly Lee)',story:'As leadership, we agree 2027 pricing before any build work starts.'},
+{id:'invoices',name:'Bulk invoice download request',kind:'opportunity',cat:'business',owner:'Product Manager (Beverly Lee)',story:'As a customer, I can download several invoices at once.'}];
 const MITIGATE={reliability:['Ship the fix behind a flag and watch the error rate before full rollout.','Add regression coverage for the failing scenario.'],privacy:['Escalate to Information Security now (HR15); Juno does not investigate exposures.','Restrict the affected export until InfoSec signs off.'],security:['Escalate to Information Security (HR12).'],accessibility:['Fix against WCAG 2.2 AA and verify with VoiceOver and NVDA.','Add automated accessibility checks to CI.'],performance:['Profile against the last known-good build before changing code.','Agree a p95 target and alert on it.'],delivery:['PM to agree one launch date and record it as a product decision.','Track blockers on the release epic.'],business:['PM to confirm scope and evidence before any work is planned.']};
 const INCOMING=[
 {type:'slack',id:'SLK-1101',ch:'#incidents',who:'PagerBot',role:'Automated alert',ts:'2026-12-03T05:10:00-05:00',text:'SEV-1: checkout API 5xx rate 12% in us-east for 6 min.',topics:['dup']},
@@ -191,7 +191,7 @@ const PERMS={pm:['spec.generate','spec.edit','spec.approve','spec.comment','deci
 const PERM_NAMES={'spec.generate':'Generate spec drafts','spec.edit':'Edit spec drafts','spec.approve':'Approve specs','spec.comment':'Comment on specs','decision.create':'Record decisions','decision.accept.product':'Accept product decisions','decision.accept.engineering':'Accept engineering decisions','routing.edit':'Change after-hours routing','notify.ack':'Acknowledge notifications','briefing.generate':'Generate briefings','briefing.approve':'Approve briefing for distribution','workload.edit':'Edit workload assumptions','restricted.view':'View restricted channels','demo.reset':'Reset prototype data'};
 
 /* ---------- State (localStorage, guarded) ---------- */
-const KEY='juno-prototype-v1';
+const KEY='juno-prototype-v2';
 const fresh=()=>({persona:'pm',specs:[],decisions:[SEED_DEC],routed:{},extra:[],outbox:[],briefings:[],audit:[],incoming:0,policy:{start:9,end:18,onCall:'Sam Patel',rules:{critical:'page-oncall',high:'oncall-digest',normal:'morning-briefing'}},wl:{triage:3,insight:20,spec:90,risk:25,route:5,briefing:45,decision:20,review:25},n:{spec:0,dec:1,aud:0,cmt:0}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 const UI={editing:null,auditFilter:'all',srcTab:'slack',srcQ:'',ask:null,resetArm:false,decFrom:null};
@@ -301,9 +301,9 @@ function events(){
 const ACT={'deliver-now':'Delivered in hours','page-oncall':'Paged on-call','oncall-digest':'On-call digest','morning-briefing':'Held for morning briefing'};
 function routeOne(ev){
   const ah=afterHours(ev.ts);let action=ah?S.policy.rules[ev.sev]:'deliver-now',to=[],why;
-  if(ev.inject){action=ah?'morning-briefing':'deliver-now';why='Embedded instruction to Juno detected. Quarantined and not executed (MN16); PM to review.';to=['Jordan Lee (PM)']}
-  else if(ev.restricted){to=['Jordan Lee (PM)'];why='Restricted channel: routed to PM only (M17).'}
-  else{to=action==='page-oncall'?[S.policy.onCall+' (on-call)','Jordan Lee (PM, summary)']:action==='oncall-digest'?[S.policy.onCall+' (digest)']:action==='morning-briefing'?['Daily briefing']:[ev.ch+' members'];
+  if(ev.inject){action=ah?'morning-briefing':'deliver-now';why='Embedded instruction to Juno detected. Quarantined and not executed (MN16); PM to review.';to=['Beverly Lee (PM)']}
+  else if(ev.restricted){to=['Beverly Lee (PM)'];why='Restricted channel: routed to PM only (M17).'}
+  else{to=action==='page-oncall'?[S.policy.onCall+' (on-call)','Beverly Lee (PM, summary)']:action==='oncall-digest'?[S.policy.onCall+' (digest)']:action==='morning-briefing'?['Daily briefing']:[ev.ch+' members'];
     why=ah?'Outside '+S.policy.start+':00–'+S.policy.end+':00 ET weekdays; severity '+ev.sev+' → '+ACT[action]+'.':'Inside business hours: normal channel delivery.'}
   return{id:ev.id,ts:ev.ts,sev:ev.sev,ah,action,to,why,text:ev.text,inject:!!ev.inject,src:ev.src};
 }
