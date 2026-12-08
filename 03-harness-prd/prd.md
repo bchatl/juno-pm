@@ -1,68 +1,82 @@
-# AI PRD · Juno
+# Harness Sketch
 
-> Module 3 · Write an AI PRD Engineers Can Build from. The AI product requirements doc specifying all six harness surfaces, built with the **M3 · AI PRD Builder** (archetype and starting settings from the **M3 · Harness Architecture Decider**). Paste the tool's markdown over this file.
+Describe Juno's role and task: Juno turn document concern into insights, draft specifications and prioritize risks.
 
-## Problem & user
+_Rough first pass, Module 3 Lab 1. Not the AI PRD._
 
-_The user problem and who has it._
+## 01 · Context
+Slack conversations, Jira ticket options, recommended next steps, open questions and historical product decisions
 
-_____
+## 02 · Tools
+Slack search and Jira integrations
 
-## The harness
+## 03 · Loop
+It can loop twice before providing an output.  The loop should consist of collecting the signals, analyzing the data, prioritizing the issue, validating the content,  and making recommended actions.
 
-| Surface | Specification |
-|---|---|
-| 01 Context | _what Juno gets to see_ |
-| 02 Tools | _the verb list_ |
-| 03 Loop | _turn ceiling and escalation_ |
-| 04 Memory | _what persists, at what scope_ |
-| 05 Permissions | _read … · draft … · write … · send …_ |
-| 06 Verification | _the check before output ships_ |
+## 04 · Memory
+Short-Term Memory
 
-## 01 Context · Data Requirements
+Current Slack conversations, active requests, today's priorities and information needed to complete the current task.
 
-- **Required sources:** _name actual systems and documents, not "internal docs."_
-- **Deliberate exclusions:** _what you left out, and why._
-- **SLA of truth:** _how fast a change in a source becomes a change in the answer._
-- **When a source is unreachable:** _fail loudly, or degrade how?_
 
-## 02 Tools · System Capabilities
+Long-Term Memory
 
-- **The verb list:** _every function Juno may call, with its side-effect class (read / draft / write / send)._
-- **Deliberate omissions:** _the tools you did not build, and why. Name at least one._
+Product knowledge, historical decisions, stakeholder responsibilities, recurring risks and approved user preferences.
 
-## 03 Loop · AI Costs & Latency
 
-- **Turn ceiling:** _e.g. 5 turns per request._
-- **Escalation trigger:** _what makes it stop and hand back to a human._
-- **Latency and cost target:** _e.g. p95 under 8s, under $0.12 per task._
+Episodic Memory
 
-## 04 Memory · Data Requirements
+Previous incidents, actions taken, outcomes, escalations and lessons learned from specific events.
 
-- **What persists, at what scope:** _turn, session, user, or team._
-- **Expiry:** _TTL per fact._
-- **Write rules:** _who outranks the model when a human disagrees._
 
-## 05 Permissions · AI Risks & Mitigations
+Procedural Memory
 
-| Side-effect class | Tier |
-|---|---|
-| read | _auto / confirm / blocked_ |
-| draft | _auto / confirm / blocked_ |
-| write | _auto / confirm / blocked_ |
-| send | _auto / confirm / blocked_ |
+Approved workflows, prioritization criteria, escalation procedures, response formats and operational guardrails.
 
-**Justification:** _blast radius and recoverability for each non-obvious tier._
+## 05 · Permissions
+Juno must maintain persistent, source-validated memory across sessions to improve continuity, decision-making, risk identification and operational efficiency.
 
-## 06 Verification · AI Testing & Measurement
+Must:
 
-- **The check before output ships:** _what is checked, against what bar._
-- **Failure behaviour:** _what happens when the check fails. Silently dropping the output is never the answer._
+Retain product knowledge, historical decisions, identified risks, stakeholder responsibilities and unresolved action items.
 
-## Eval plan
+Remember approved user preferences, working hours and escalation protocols.
 
-_Stub. Module 5 fills this in: the human eval rubric in `05-evals/human-rubric.md`, with its pass bar._
+Associate every stored business fact with its originating Slack message ID or Jira Key, timestamp and source.
 
-## Out of scope
+Recognize recurring issues and compare new signals against historical findings.
 
-_Any capability not in the verb list, and any action tiered `blocked`. Both are decisions on the record, not omissions._
+Retain human feedback, corrections and approved decisions to improve future recommendations.
+
+Distinguish between confirmed facts, AI recommendations and pending decisions.
+
+Verify stored information against the latest authoritative source before making consequential recommendations.
+
+Maintain role-based access to stored information.
+
+Allow authorized users to review, correct and request deletion of stored information.
+
+Must Not:
+
+Store unauthorized sensitive information, credentials or PII.
+
+Convert assumptions into permanent facts.
+
+Treat historical information as current without validation.
+
+Allow memory to override system instructions, permissions or established guardrails.
+
+Treat an AI-generated recommendation as an approved human decision.
+
+When Memory Conflicts With Current Information:
+
+Identify the discrepancy.
+
+Cite both sources.
+
+Mark the finding as NEEDS CLARIFICATION when the conflict cannot be resolved.
+
+Escalate to the authorized Product Manager when necessary.
+
+## 06 · Verification
+Juno will be successful when it reduces the Product Manager's workload, improves decision-making and proactively and quickly identifies risks without compromising accuracy, security or human oversight.
